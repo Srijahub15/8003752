@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div class="modal fade"
+     id="eventModal"
+     tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Event Registration
+                </h5>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+            <div class="modal-body">
+                Registration Successful!
+            </div>
+        </div>
+    </div>
+</div>
+<body class="container py-4">
+    <!-- COMMUNITY BULLETIN -->
+    <section>
+        <h2>Community Bulletin</h2>
+        <div class="newsArticle">
+            The local community is organizing multiple cultural and technical events this month.
+            Students and families are invited to participate in music festivals, food carnivals,
+            sports competitions, dance performances, and technical workshops.
+            The city council encourages all residents to join the celebrations and support local talent.
+            Free registration is available for the first 50 participants.
+            Special guest speakers and artists will also attend the events.
+            Security and medical facilities are arranged for all venues.
+            Volunteers are welcome to help organize and manage activities during the event week.
+        </div>
+    </section>
+    <!-- VISIBILITY DEMO -->
+    <section>
+        <h2>Visibility Demo</h2>
+        <p class="hiddenBox">
+            This uses visibility:hidden
+        </p>
+        <p class="noneBox">
+            This uses display:none
+        </p>
+    </section>
+    <!-- ACTIVITIES -->
+    <section>
+        <h2>Upcoming Activities</h2>
+        <ul class="activityList">
+            <li>Music Show</li>
+            <li>Sports Competition</li>
+            <li>Dance Performance</li>
+            <li>Food Carnival</li>
+        </ul>
+    </section>
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark rounded p-3">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            Community Portal
+        </a>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse"
+             id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#events">
+                        Events
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">
+                        Contact
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+    <!-- HOME SECTION -->
+    <section id="home">
+        <div id="welcomeBanner">
+            <h1 class="display-4 fw-bold">
+                Welcome to Local Community Event Portal
+            </h1>
+                <p class="lead text-uppercase"></p><marquee>
+                    Enjoy exciting community activities!
+                </p></marquee>
+            <p>
+                <span style="color:black;">
+                    Special Offer:
+                </span>
+                <span style="color:red; font-weight:bold;">
+                    Free Registration for First 50 Users
+                </span>
+            </p>
+        </div>
+    </section>
+    <!-- EVENTS SECTION -->
+    <section id="events">
+        <h2>Community Event Gallery</h2>
+        <div class="row g-4">
+    <div class="col-sm-6 col-md-4">
+        <div class="card shadow">
+            <img src="music-event.jpg"
+                 class="card-img-top gallery-img"
+                 ondblclick="enlargeImage(this)">
+            <div class="card-body">
+                <h5 class="card-title">
+                    Music Festival
+                </h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-4">
+        <div class="card shadow">
+            <img src="sports-event.jpg"
+                 class="card-img-top gallery-img"
+                 ondblclick="enlargeImage(this)">
+            <div class="card-body">
+                <h5 class="card-title">
+                    Sports Meet
+                </h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-4">
+        <div class="card shadow">
+            <img src="tech-workshop.jpg"
+                 class="card-img-top gallery-img"
+                 ondblclick="enlargeImage(this)">
+            <div class="card-body">
+                <h5 class="card-title">
+                    Tech Workshop
+                </h5>
+            </div>
+        </div>
+    </div>
+</div>
+    </section>
+    <!-- REGISTRATION FORM -->
+   <section>
+    <h2>Event Registration Form</h2>
+    <!-- Added id="registrationForm" for JavaScript validation -->
+    <form id="registrationForm">
+        <!-- NAME -->
+        <label>Name:</label>
+        <input type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            required
+            autofocus>
+        <!-- Error message for name -->
+        <small id="nameError"
+            style="color:red;"></small>
+        <!-- EMAIL -->
+        <label>Email:</label>
+        <input type="email"
+            id="email"
+            name="email"
+            placeholder="Enter email"
+            required>
+        <!-- Error message for email -->
+        <small id="emailError"
+            style="color:red;"></small>
+        <!-- PHONE -->
+        <label>Phone:</label>
+        <input type="text"
+            id="phone"
+            name="phone"
+            placeholder="Enter phone number"
+            onblur="validatePhone()"
+            required>
+        <!-- DATE -->
+        <label>Date:</label>
+        <input type="date"
+            id="eventDate"
+            required>
+        <!-- EVENT -->
+        <label>Select Event:</label>
+        <select id="eventType"
+            name="event"
+            onchange="showFee()"
+            required>
+            <option value="">
+                Choose Event
+            </option>
+            <option value="Music">
+                Music Festival
+            </option>
+            <option value="Sports">
+                Sports Meet
+            </option>
+            <option value="Workshop">
+                Tech Workshop
+            </option>
+            <option value="Food Festival">
+                Food Festival
+            </option>
+            <option value="Dance Competition">
+                Dance Competition
+            </option>
+            <option value="Art Exhibition">
+                Art Exhibition
+            </option>
+        </select>
+        <!-- EVENT FEE -->
+        <p id="eventFee"></p>
+        <!-- FEEDBACK TITLE -->
+        <h3 id="eventFeedbackTitle">
+            Event Feedback
+        </h3>
+        <!-- FEEDBACK MESSAGE -->
+        <p id="eventFeedbackMessage">
+            Please select an event to view feedback.
+        </p>
+        <!-- USER FEEDBACK -->
+        <label>Feedback Message:</label>
+        <textarea id="feedback"
+            rows="5"
+            placeholder="Enter your feedback"
+            onkeyup="countCharacters()"></textarea>
+        <!-- CHARACTER COUNT -->
+        <p id="charCount">
+            Characters: 0
+        </p>
+        <!-- SUBMIT BUTTON -->
+        <button type="submit"
+            id="registerBtn">
+            Submit
+        </button>
+        <br><br>
+        <!-- OUTPUT -->
+        <output id="result"></output>
+    </form>
+</section>
+    </section>
+    <!-- VIDEO SECTION -->
+    <section>
+        <h2>Event Promo Videos</h2>
+        <label>Select Event Video:</label>
+        <select id="videoSelect"
+            onchange="changeVideo()">
+            <option value="">
+                Choose Event
+            </option>
+            <option value="https://www.youtube.com/embed/OG49n5JZUBA">
+                Music Festival
+            </option>
+            <option value="https://www.youtube.com/embed/UYFAYonq46I">
+                Sports Meet
+            </option>
+            <option value="https://www.youtube.com/embed/jLRXicRdNCQ">
+                Tech Workshop
+            </option>
+            <option value="https://www.youtube.com/embed/Ny7E_qYTVHM">
+                Food Festival
+            </option>
+            <option value="https://www.youtube.com/embed/anoYXJBrSg4">
+                Dance Competition
+            </option>
+            <option value="https://www.youtube.com/embed/KpwPlcnvMQc">
+                Art Exhibition
+            </option>
+        </select>
+        <br><br>
+        <iframe id="youtubeVideo"
+            width="560"
+            height="315"
+            src=""
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+        <p id="videoMessage"></p>
+    </section>
+    <!-- LOCATION SECTION -->
+    <section>
+        <h2>Find Nearby Events</h2>
+        <button onclick="findLocation()">
+            Find Nearby Events
+        </button>
+        <p id="location"></p>
+    </section>
+    <!-- CLEAR STORAGE -->
+    <section>
+        <button onclick="clearPreferences()">
+            Clear Preferences
+        </button>
+    </section>
+    <!-- LOADING -->
+    <div id="loading">
+        Loading Events...
+    </div>
+    <button class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#eventModal">
+    Open Modal
+</button>
+<div class="accordion mt-4"
+     id="eventAccordion">
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseOne">
+                Event Details
+            </button>
+        </h2>
+        <div id="collapseOne"
+             class="accordion-collapse collapse show">
+            <div class="accordion-body">
+                Community events conducted every weekend.
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- FOOTER -->
+<footer id="contact"
+        class="bg-dark text-white text-center p-4 mt-4 rounded">
+    <h3>Contact Us</h3>
+    <p>Email: communityportal@gmail.com</p>
+    <i class="bi bi-facebook fs-3 me-3"></i>
+    <i class="bi bi-instagram fs-3 me-3"></i>
+    <i class="bi bi-twitter-x fs-3"></i>
+</footer>
+    <section class="mt-4">
+    <h2>Bootstrap Buttons</h2>
+    <button class="btn btn-primary">
+        Primary
+    </button>
+    <button class="btn btn-secondary">
+        Secondary
+    </button>
+    <button class="btn btn-warning">
+        Warning
+    </button>
+    <button class="btn btn-danger">
+        Danger
+    </button>
+    <button class="btn btn-outline-success">
+        Outline
+    </button>
+</section>
+    <!-- JQUERY -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- MAIN JAVASCRIPT -->
+    <script src="main.js"></script>
+</body>
+</html>
